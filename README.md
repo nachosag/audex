@@ -67,6 +67,22 @@ Exit codes:
   `yt-dlp` child (`SIGKILL` to each child's process group), prints `interrupted` to stderr and
   exits `130`.
 
+## Tasks
+
+Run from the repo root with `mise run <task>`:
+
+- `build` / `build:go` / `build:ts` — build both or one implementation (`go/audex`, `ts/audex`).
+- `test` / `test:go` / `test:ts` — run both or one test suite.
+- `lint` / `lint:go` / `lint:ts` — Go `go vet` + `gofmt -l` check; TS `bun lint` (`ts/src`, `ts/test`, `bench/*.ts`).
+- `fmt` / `fmt:go` / `fmt:ts` — format Go (`gofmt -w`) and TS (`bun fmt` on `ts/` TS files only); writes files.
+- `type:ts` — type-check TS with `bun check`.
+- `check` — lint + type check + tests.
+- `bench` — pass-through to `bench/run.ts` (`run|sweep|real|report`).
+- `bench:sweep` — full deterministic sweep.
+- `bench:real` — real playlist rounds (limit 10, jobs 4, 5 rounds).
+- `bench:report` — print the latest benchmark report.
+- `bench:all` — deterministic sweep then real rounds, sequentially (~10 min).
+
 ## Layout
 
 - `go/` — Go implementation, the one to use.
@@ -75,6 +91,8 @@ Exit codes:
 - `ts/` — Bun/TypeScript reference implementation of the same contract, for reading.
   - Build: `cd ts && bun run build`
   - Test: `bun test`
+- `bench/` — Go vs Bun comparison harness, see `bench/README.md`, results in `bench/results/`.
+  Tasks: `mise run bench:sweep` / `bench:real` / `bench:report`.
 
 See `go/README.md`, `ts/README.md` and `odd/tasks/playlist-audio-downloader.md` for details and
 the full spec.

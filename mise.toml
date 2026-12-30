@@ -2,3 +2,91 @@
 "pipx:yt-dlp" = "2026.12.12"
 go = "1.27.5"
 bun = "1.5.0"
+
+[tasks.bench]
+description = "Pass-through to bench/run.ts (run|sweep|real|report): mise run bench -- <subcommand> [flags]"
+run = '''#!/usr/bin/env bash
+exec bun bench/run.ts "$@"
+'''
+
+[tasks."bench:sweep"]
+description = "Full deterministic sweep (fake yt-dlp): N={10,100,500} x jobs={1,4,8} x T={0,50} x S={0,5}, both binaries"
+run = "bun bench/run.ts sweep --build"
+
+[tasks."bench:real"]
+description = "Real playlist rounds: 5 alternating go/ts rounds, limit 10, jobs 4"
+run = "bun bench/run.ts real --playlist 'https://www.youtube.com/playlist?list=PLEE2S2FTugSA' --limit 10 --jobs 4 --rounds 5 --build"
+
+[tasks."bench:report"]
+description = "Render markdown comparison report from the latest bench/results JSONL"
+run = "bun bench/run.ts report"
+
+[tasks."bench:all"]
+description = "Complete benchmark: deterministic sweep then real playlist rounds, sequential (~10 min)"
+run = "bun bench/run.ts sweep --build && bun bench/run.ts real --playlist 'https://www.youtube.com/playlist?list=PLEE2S2FTugSA' --limit 10 --jobs 4 --rounds 5 --build"
+
+[tasks."build:go"]
+description = "Build go/audex"
+run = "cd go && go build -o audex ."
+
+[tasks."build:ts"]
+description = "Build ts/audex"
+run = "cd ts && bun run build"
+
+[tasks.build]
+description = "Build both implementations"
+depends = ["build:go", "build:ts"]
+
+[tasks."test:go"]
+description = "Run Go tests"
+run = "cd go && go test ./..."
+
+[tasks."test:ts"]
+description = "Run Bun tests"
+run = "cd ts && bun test"
+
+[tasks.test]
+description = "Run both test suites"
+depends = ["test:go", "test:ts"]
+
+[tasks."lint:go"]
+description = "Go vet plus gofmt -l check (fails if unformatted)"
+run = '''#!/usr/bin/env bash
+set -euo pipefail
+cd go
+go vet ./...
+unformatted=$(gofmt -l .)
+if [ -n "$unformatted" ]; then
+  echo "gofmt needed:" >&2
+  echo "$unformatted" >&2
+  exit 1
+fi
+'''
+
+[tasks."fmt:go"]
+description = "Format Go files with gofmt -w"
+run = "cd go && gofmt -w ."
+
+[tasks."lint:ts"]
+description = "Lint TS with bun lint (ts/src, ts/test, bench/*.ts)"
+run = "cd ts && bun lint src test ../bench/*.ts"
+
+[tasks."fmt:ts"]
+description = "Format TS files (ts/src, ts/test, bench/*.ts) with bun fmt"
+run = "bun fmt ts/src/*.ts ts/test/*.ts bench/*.ts"
+
+[tasks."type:ts"]
+description = "Type-check TS with bun check"
+run = "cd ts && bun check"
+
+[tasks.lint]
+description = "Lint Go and TS"
+depends = ["lint:go", "lint:ts"]
+
+[tasks.fmt]
+description = "Format Go and TS files in place (writes files)"
+depends = ["fmt:go", "fmt:ts"]
+
+[tasks.check]
+description = "Lint, type-check and test everything"
+depends = ["lint", "type:ts", "test"]
