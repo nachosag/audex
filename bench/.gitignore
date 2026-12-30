@@ -1,0 +1,4 @@
+# Generated fake yt-dlp executable
+fake-yt-dlp
+
+# Bench results under bench/results/ are tracked (S5) and must not be ignored.
