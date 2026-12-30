@@ -29,12 +29,24 @@ Flags:
 - `--yt-dlp PATH` — path or name of the `yt-dlp` executable (default: `yt-dlp` from `PATH`).
 - `-h, --help` — usage text to stdout, exit 0.
 
-Example:
+Example (run from `ts/`; `yt-dlp` must be on `PATH`, or pass `--yt-dlp /path/to/yt-dlp`):
 
 ```sh
 ./audex -j 4 \
-  https://www.youtube.com/playlist?list=PLEE2S2FTugSA \
+  "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" \
   /media/nachosag/C052-0E64/
+```
+
+**Quote the URL.** YouTube playlist URLs often carry `&si=...`; an unquoted `&` makes the shell
+background the command and hand `audex` only part of the URL. The symptom is
+`error: missing required arguments`.
+
+More examples:
+
+```sh
+./audex --jobs 4 --limit 10 "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" /media/nachosag/C052-0E64/
+./audex --yt-dlp /path/to/yt-dlp "https://www.youtube.com/playlist?list=PLEE2S2FTugSA" /media/nachosag/C052-0E64/
+./audex --help
 ```
 
 Audio files are written directly into `<dest-dir>` as

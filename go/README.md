@@ -14,14 +14,26 @@ Produces one static binary, `go/audex`.
 
 ## Run
 
-In this project `yt-dlp` comes from mise, so either run through `mise exec`:
+In this project `yt-dlp` comes from mise, so run through `mise exec`:
 
 ```sh
-cd go
-mise exec -- ./audex https://www.youtube.com/playlist?list=PLEE2S2FTugSA /media/nachosag/C052-0E64/
+cd go && mise exec -- ./audex "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" /media/nachosag/C052-0E64/
 ```
 
-or activate the mise environment first (`mise activate` / `eval "$(mise env -s bash)"`) and run `./audex ...` directly.
+**Quote the URL.** YouTube playlist URLs often carry `&si=...`; an unquoted `&` makes the shell
+background the command and hand `audex` only part of the URL. The symptom is
+`error: missing required arguments`.
+
+Alternatively, activate the mise environment first (`eval "$(mise env -s bash)"` or `mise activate`)
+and run `./audex ...` from `go/` directly. The examples below assume that activated environment (prefix with
+`mise exec --` otherwise):
+
+```sh
+./audex --jobs 4 --limit 10 "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" /media/nachosag/C052-0E64/
+./audex --yt-dlp /path/to/yt-dlp "https://www.youtube.com/playlist?list=PLEE2S2FTugSA" /media/nachosag/C052-0E64/
+./audex --help
+```
+
 `audex` resolves `yt-dlp` from `PATH` by default; `--yt-dlp PATH` overrides it.
 
 ## Usage

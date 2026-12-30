@@ -6,10 +6,24 @@ CLI that downloads the audio of every item of a YouTube playlist into a destinat
 audex [flags] <playlist-url> <dest-dir>
 ```
 
-Example:
+Example (run from the repo root; `yt-dlp` comes from mise in this project):
 
 ```sh
-audex https://www.youtube.com/playlist?list=PLEE2S2FTugSA /media/nachosag/C052-0E64/
+cd go && mise exec -- ./audex "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" /media/nachosag/C052-0E64/
+```
+
+**Quote the URL.** YouTube playlist URLs often carry `&si=...`; an unquoted `&` makes the shell
+background the command and hand `audex` only part of the URL. The symptom is
+`error: missing required arguments`.
+
+Instead of the `mise exec --` wrapper you can activate mise once
+(`eval "$(mise env -s bash)"` or `mise activate`) and then run `cd go && ./audex "..." /path/` directly.
+The examples below assume that activated environment (prefix with `mise exec --` otherwise):
+
+```sh
+./audex --jobs 4 --limit 10 "https://www.youtube.com/playlist?list=PLEE2S2FTugSA&si=H4FFE2BzzfJ6v4OL" /media/nachosag/C052-0E64/
+./audex --yt-dlp /path/to/yt-dlp "https://www.youtube.com/playlist?list=PLEE2S2FTugSA" /media/nachosag/C052-0E64/
+./audex --help
 ```
 
 ## Requirements
