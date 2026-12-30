@@ -5,5 +5,8 @@
   "scripts": {
     "build": "bun build --compile --outfile audex ./src/index.ts",
     "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0"
   }
 }

@@ -115,5 +115,5 @@ async function main() {
 }
 
 main();
-`;
+`
 }

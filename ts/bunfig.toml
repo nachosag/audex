@@ -1,0 +1,9 @@
+[lint.rules]
+# Single-purpose files (CLI entrypoint, test suite, report renderer) are
+# intentionally larger than the generic 300-line / 200-line defaults.
+"max-lines" = "off"
+"max-lines-per-function" = "off"
+# Two tiny error classes live in the CLI entrypoint.
+"max-classes-per-file" = "off"
+# Report markdown is assembled line by line; separate pushes stay readable.
+"unicorn/prefer-single-call" = "off"
