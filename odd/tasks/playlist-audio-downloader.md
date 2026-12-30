@@ -111,8 +111,11 @@ S11 (no orphan process left).
 
 ## Tasks
 
-- T1 | S1–S12 | route: gentle-ai-worker (Go) | commit: none (no git repo)
-- T2 | S1–S12 | route: gentle-ai-worker (Bun/TypeScript) | commit: none (no git repo)
+- T1 | S1–S12 | route: gentle-ai-worker (Go) | commit: 0496c6a
+- T2 | S1–S12 | route: gentle-ai-worker (Bun/TypeScript) | commit: 0496c6a
+
+Repo: https://github.com/nachosag/audex (public, `main` = 0496c6a). `nachosag/music-downloader-cli` deleted.
+Live check: `./audex --limit 1 --jobs 1 <playlist> /tmp/audex-smoke` → `start/done/summary ok=1 failed=0 skipped=0 total=1`, exit 0, one 3.6M `.m4a` written, 6.4s.
 
 ## Log
 
