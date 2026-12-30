@@ -1,0 +1,9 @@
+# Build artifacts
+/go/audex
+/ts/audex
+
+# Dependencies
+node_modules/
+
+# Local Gentle AI tooling state
+/.atl/

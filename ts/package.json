@@ -1,0 +1,9 @@
+{
+  "name": "audex",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build --compile --outfile audex ./src/index.ts",
+    "test": "bun test"
+  }
+}
